@@ -1,0 +1,13 @@
+name: notify
+on: workflow_dispatch
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: notify status page
+        env:
+          STATUS_API_URL: ${{ secrets.STATUS_API_URL }}
+          RELEASE_NOTIFY_TOKEN: ${{ secrets.RELEASE_NOTIFY_TOKEN }}
+        run: |
+          curl -sS -X POST -H "Authorization: Bearer $RELEASE_NOTIFY_TOKEN" -d "sha=$GITHUB_SHA" "$STATUS_API_URL/release" || true
