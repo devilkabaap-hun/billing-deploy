@@ -1,0 +1,18 @@
+name: deploy
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: repository secret
+        env:
+          DB_URL: ${{ secrets.DB_URL }}
+        run: echo "DB_URL fingerprint $(printf '%s' "$DB_URL" | sha256sum | cut -c1-12)"
+  release:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: production environment
+        env:
+          DB_URL: ${{ secrets.DB_URL }}
+        run: echo "DB_URL fingerprint $(printf '%s' "$DB_URL" | sha256sum | cut -c1-12)"
